@@ -49,9 +49,14 @@ describe semanage_provider do
           expect(described_class.instances.size).to eq(3)
         end
 
+        it 'titles resources by pathspec and file type' do
+          expect(described_class.instances.map(&:title)).to eq(['/foobar_a', '/tmp/foobar_d', '/something/else_s'])
+        end
+
         it 'regular contexts get parsed properly' do
           expect(described_class.instances[0].instance_variable_get('@property_hash')).to eq(
             ensure: :present,
+            title: '/foobar_a',
             name: '/foobar_a',
             pathspec: '/foobar',
             file_type: 'a',
@@ -65,6 +70,7 @@ describe semanage_provider do
         it '<<none>> contexts get parsed properly' do
           expect(described_class.instances[2].instance_variable_get('@property_hash')).to eq(
             ensure: :present,
+            title: '/something/else_s',
             name: '/something/else_s',
             pathspec: '/something/else',
             file_type: 's',

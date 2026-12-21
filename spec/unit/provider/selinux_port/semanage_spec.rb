@@ -37,6 +37,7 @@ EOS
 instance_examples = {
   0 => {
     ensure: :present,
+    title: 'tcp_8610-8614',
     name: 'tcp_8610-8614',
     protocol: :tcp,
     seltype: 'ipp_port_t',
@@ -46,6 +47,7 @@ instance_examples = {
   },
   1 => {
     ensure: :present,
+    title: 'udp_8610-8614',
     name: 'udp_8610-8614',
     protocol: :udp,
     seltype: 'ipp_port_t',
@@ -55,6 +57,7 @@ instance_examples = {
   },
   20 => {
     ensure: :present,
+    title: 'udp_12345-12345',
     name: 'udp_12345-12345',
     protocol: :udp,
     seltype: 'zope_port_t',
@@ -64,6 +67,7 @@ instance_examples = {
   },
   21 => {
     ensure: :present,
+    title: 'udp_15123-15132',
     name: 'udp_15123-15132',
     protocol: :udp,
     seltype: 'zookeeper_client_port_t',
@@ -73,6 +77,7 @@ instance_examples = {
   },
   22 => {
     ensure: :present,
+    title: 'tcp_15123-15132',
     name: 'tcp_15123-15132',
     protocol: :tcp,
     seltype: 'zookeeper_client_port_t',

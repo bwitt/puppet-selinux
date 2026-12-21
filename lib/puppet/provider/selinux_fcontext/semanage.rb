@@ -46,6 +46,7 @@ Puppet::Type.type(:selinux_fcontext).provide(:semanage) do
       end
       ft = file_type_map(file_type)
       ret.push(new(ensure: :present,
+                   title: "#{path_spec}_#{ft}",
                    name: "#{path_spec}_#{ft}",
                    pathspec: path_spec,
                    seltype: type,

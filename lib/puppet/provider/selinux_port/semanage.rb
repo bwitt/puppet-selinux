@@ -78,6 +78,7 @@ Puppet::Type.type(:selinux_port).provide(:semanage) do
       key = "#{protocol}_#{port}"
       ret[key] = {
         ensure: :present,
+        title: key,
         name: key,
         seltype: seltype,
         low_port: low,
